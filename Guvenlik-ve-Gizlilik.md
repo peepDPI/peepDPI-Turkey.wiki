@@ -1,25 +1,43 @@
 # Güvenlik ve Gizlilik
 
-## Sıfır Telemetri Politikası
-peepDPI kullanıcı gizliliğini temel ilke kabul eder:
-- Arka planda **hiçbir analitik, kullanım istatistiği, IP adresi, cihaz kimliği veya otomatik çökme raporu** toplanmaz ve gönderilmez.
-- Uygulamanın internete bağlandığı tek durumlar şunlardır:
-  1. Kullanıcının isteği veya ayarı ile GitHub Releases üzerinden yeni sürüm kontrolü ve kurulum indirimi (`api.github.com` / `github.com/peepDPI/peepDPI-Turkey`).
-  2. Kullanıcının başlattığı bağlantı testi / Otomatik Profil Testi (kullanıcının belirlediği test adresine HTTP HEAD/GET isteği).
+## Takip yok
 
-## İsteğe Bağlı ve Şeffaf Hata Bildirimi
-- **Hata Bildir** menüsü arka planda hiçbir sunucuya veri yollamaz.
-- Hata logları ve sistem tanı özeti **varsayılan olarak kapalıdır (opt-in)**; yalnızca siz açarsanız rapora eklenir.
-- Log ekleri dahil edilmeden önce `C:\Users\<KullanıcıAdı>` gibi yerel kullanıcı yolu bilgileri otomatik olarak `C:\Users\<USER>` şeklinde maskelenir.
-- Gönderim öncesi tüm metin tarayıcınızda GitHub Issue formunda tam şeffaflıkla görüntülenir.
+- peepDPI'da analitik, takip, reklam veya arka planda "eve haber veren" bağlantılar yoktur.
+- Ayarlarınız, profilleriniz ve listeleriniz yalnızca bilgisayarınızda, `%APPDATA%\peepDPI` klasöründe saklanır.
+- **İSS'mi Algıla** ve **DNS hız testi** yalnızca siz tıkladığınızda internete bağlanır. IP adresiniz kaydedilmez.
 
-## Güncelleme Güvenliği (SHA-256)
-- Uygulama içi güncelleyici yalnızca `https://github.com/peepDPI/peepDPI-Turkey/releases/download/` adresinden indirme yapar.
-- İndirilen kurulum dosyası çalıştırılmadan önce `SHA256SUMS.txt` dosyasındaki 256-bit özet ile otomatik doğrulanır; uyuşmazlık tespit edilirse dosya anında silinir ve kurulum iptal edilir.
+---
 
-## Onaylı Sistem Değişiklikleri
-- **Windows Defender Dışlama Yardımcısı** yalnızca doğrulanmış `goodbyedpi.exe` / `WinDivert` çekirdek klasörünü işler ve hiçbir zaman kullanıcı onayı olmadan değişiklik yapmaz.
-- **Şifreli DNS (DoH)** ve **Acil Ağ Kurtarma** araçları yalnızca kullanıcı tarafından açıkça tetiklendiğinde çalışır.
+## Güvenilir güncellemeler
 
-## Güvenlik Açığı Bildirme
-Bir güvenlik açığı bulursanız lütfen herkese açık Issue açmak yerine **[Özel Güvenlik Bildirimi](https://github.com/peepDPI/peepDPI-Turkey/security/advisories/new)** kanalını kullanın. Ayrıntılar için [SECURITY.md](https://github.com/peepDPI/peepDPI-Turkey/blob/main/SECURITY.md) dosyasına bakın.
+peepDPI güncellemeleri kontrol ederken veya kurarken:
+
+1. Yalnızca GitHub'daki resmi peepDPI sürüm sayfasına sorar.
+2. Yalnızca `github.com/peepDPI/peepDPI-Turkey/releases/download/…` adresinden dosya indirir.
+3. Kurmadan önce indirilen dosyayı, sürümle birlikte yayımlanan resmi `SHA256SUMS.txt` ile karşılaştırır. **v1.1.0'dan itibaren** bu dosya eksikse, okunamıyorsa veya eşleşmiyorsa güncelleme iptal edilir ve hiçbir şey kurulmaz.
+
+---
+
+## Hata raporları gizli kalır
+
+- Raporlar uygulama içindeki **Hata Bildir** menüsünden oluşturulur ve tarayıcınızda önceden doldurulmuş bir form olarak açılır; siz göndermeden hiçbir şey gönderilmez.
+- Tanı bilgileri ve loglar **varsayılan olarak kapalıdır**; yalnızca siz seçerseniz eklenir.
+- Dosya yollarındaki Windows kullanıcı adınız (`C:\Users\<Ad>\…`) otomatik olarak `C:\Users\<USER>\…` ile değiştirilir.
+
+---
+
+## Sisteminizde yalnızca siz istediğinizde değişiklik
+
+- **Windows Defender Dışlama Yardımcısı** yalnızca peepDPI'ın kendi doğrulanmış klasörünü ekler ve her zaman önce sorar.
+- **Şifreli DNS** ve **Acil Ağ Kurtarma** yalnızca siz başlattığınızda çalışır.
+
+---
+
+## Açık kaynak bileşenler
+
+peepDPI şu açık kaynak bileşenleri değiştirmeden ve kendi lisanslarıyla içerir:
+- **GoodbyeDPI**: Apache License 2.0
+- **WinDivert 2.2**: GNU LGPL v3.0
+- **uthash / getline**: BSD / serbest lisanslar
+
+Ayrıntılar için [THIRD_PARTY_LICENSES.md](https://github.com/peepDPI/peepDPI-Turkey/blob/main/THIRD_PARTY_LICENSES.md) ve [SECURITY.md](https://github.com/peepDPI/peepDPI-Turkey/blob/main/SECURITY.md) dosyalarına bakın. Bir güvenlik sorununu gizli olarak bildirmek için [bu formu](https://github.com/peepDPI/peepDPI-Turkey/security/advisories/new) kullanın.

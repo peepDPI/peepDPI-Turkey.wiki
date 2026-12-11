@@ -1,63 +1,66 @@
 # Kurulum ve İlk Kullanım
 
-## 1. İndirme Seçenekleri
+## Gerekenler
 
-Resmi kurulum dosyalarını **yalnızca** [GitHub Releases](https://github.com/peepDPI/peepDPI-Turkey/releases/latest) sayfasından indirin:
-
-- **`peepDPI_x.x.x_x64-setup.exe` (Önerilen):** Türkçe kurulum sihirbazı ile `Program Files\peepDPI` altına kurar, Başlat Menüsü ve masaüstü kısayollarını oluşturur ve uygulama içi otomatik güncellemeyi destekler.
-- **`peepDPI_x.x.x_x64_portable.zip`:** Kurulum gerektirmeden klasöre çıkarıp `peepdpi.exe` dosyasını çalıştırmanızı sağlar.
-- **`SHA256SUMS.txt`:** İndirilen dosyaların bütünlüğünü doğrulamak için SHA-256 özetlerini içerir.
-
-> **Yönetici Yetkisi (UAC):** WinDivert çekirdek sürücüsü, Windows Servisi ve Adaptör DNS yönetimi nedeniyle peepDPI Yönetici yetkisi ile çalışır.
+- **Windows 10 (1809 veya üstü) ya da Windows 11, 64-bit**
+- **Microsoft Edge WebView2.** Windows 11'de ve güncel Windows 10'da zaten yüklüdür.
+- **Yönetici izni.** peepDPI açılırken Windows bu izni ister, çünkü peepDPI ağ bağlantınızla çalışabilmek için ona ihtiyaç duyar.
 
 ---
 
-## 2. İlk Kurulum Sihirbazı
+## Hangi dosyayı indirmeliyim?
 
-Yeni bir kurulumda peepDPI'yı ilk kez açtığınızda **3 adımlı İlk Kurulum Sihirbazı** otomatik olarak karşılar:
-1. **Ortam & Tema:** Yönetici yetkisi durumunu kontrol eder ve Koyu / Açık / Sistem temasını seçmenizi sağlar.
-2. **Akıllı Profil Seçimi:** İsterseniz tek tıkla Discord, Roblox ve Pastebin üzerinde çoklu hedef testi çalıştırarak ISS'nizde en hızlı çalışan profili bulur, isterseniz listeden manuel seçim yapabilirsiniz.
-3. **Başlangıç, Şifreli DNS & Bağlan:** İsteğe bağlı UAC'siz otomatik başlatma ve Windows 11'de Şifreli DNS (DoH) tercihiyle tek tıkla bağlantı kurar.
+**[Son sürüm sayfasına](https://github.com/peepDPI/peepDPI-Turkey/releases/latest)** gidin.
 
-> Sihirbazı istediğiniz zaman **Ayarlar → Genel & Test → Sihirbazı Aç** butonundan tekrar başlatabilirsiniz.
+1. **`peepDPI_<sürüm>_x64-setup.exe`** (önerilen)
+   - peepDPI'ı `Program Files\peepDPI` klasörüne kurar; Başlat Menüsü ve masaüstü kısayolları ekler.
+   - Daha sonra kendini güncelleyebilir ve tüm ayarlarınızı korur.
+2. **`peepDPI_<sürüm>_x64_portable.zip`**
+   - Kurulum gerekmez: istediğiniz klasöre çıkarıp `peepdpi.exe`'yi yönetici olarak çalıştırın.
 
----
+Her iki durumda da ayarlarınız `%APPDATA%\peepDPI` klasöründe saklanır.
 
-## 3. İki Çalışma Modu ve Dinamik Tepsi İkonu
+> peepDPI'ı yalnızca resmi GitHub sayfasından veya [peepdpi.com](https://peepdpi.com) adresinden indirin.
 
-### Anlık Mod (Varsayılan)
-- Arka planda gizli bir süreç olarak çalışır; siyah CMD penceresi açmaz.
-- Pencereyi kapattığınızda uygulama **Sistem Tepsisi**ne küçülür; tepsi ikonu canlı olarak durum değiştirir:
-  - **Bağlı (Aktif):** Yüksek kontrastlı logo + sağ altta parlak beyaz dolu nokta rozeti.
-  - **Pasif (Bağlı Değil):** Sönükleştirilmiş monokrom logo + boş gri halka rozeti.
-  - **Test Sürüyor:** Beyaz halka ve merkez nokta göstergesi.
-- Sağ tık menüsünden anlık durumu görebilir, pencereyi açmadan profil değiştirebilirsiniz.
-- **Watchdog & Uyku/Ağ Değişikliğinde Otomatik Yenileme:** Motor beklenmedik şekilde kapanırsa Watchdog otomatik olarak yeniden başlatır (en fazla 5 deneme). Ayrıca bilgisayar Uyku/Hazırda Beklet modundan uyandığında veya Wi-Fi/Ethernet ağı değiştiğinde peepDPI bunu otomatik algılayarak WinDivert bağlantısını sorunsuzca tazeler.
-- **Özelleştirilebilir Global Kısayol Tuşu:** **Ayarlar → Otomasyon & Kısayol** altından varsayılan `Ctrl+Alt+P` veya kendi belirlediğiniz tuş kombinasyonuyla pencere arka planda ya da tepsideyken tek hamlede bağlanıp bağlantıyı kesebilirsiniz.
-- **İsteğe Bağlı Masaüstü Bildirimleri:** Aynı sekmeden Watchdog/Ağ toparlama, bağlantı kopması/kısayol geçişi ve yeni sürüm bildirimlerini ayrı ayrı açıp kapatabilir ve test bildirimi gönderebilirsiniz.
-- **UAC'siz Başlangıç & Pencere Konumu Hatırlama:** **Ayarlar → Otomasyon & Kısayol** altından Windows Görev Zamanlayıcı ile bilgisayar açıldığında UAC onayı istemeden tepside sessiz başlama etkinleştirilebilir. Pencere boyutu, ekran konumu ve tam ekran durumu otomatik hatırlanır (çıkarılan ikinci ekranlarda ana ekrana ortalanır).
+### İsteğe bağlı: indirdiğiniz dosyanın orijinal olduğunu kontrol edin
 
-### Windows Servisi Modu
-- Çekirdek dosyaları kalıcı `%ProgramData%\peepDPI` dizinine yerleştirir ve otomatik başlayan `GoodbyeDPI` Windows servisi kurar.
-- Uygulama penceresi kapalı olsa bile Windows açılışında devreye girer.
-- **Kontrol Paneli** veya **Tanı & Loglar** ekranından tek tıkla `GoodbyeDPI`, `WinDivert` ve `WinDivert14` servislerini tamamen kaldırabilirsiniz.
+Her sürümle birlikte bir `SHA256SUMS.txt` dosyası yayımlanır. İndirilenler klasöründe PowerShell açıp şunu çalıştırın:
+
+```powershell
+Get-FileHash .\peepDPI_1.1.0_x64-setup.exe -Algorithm SHA256
+```
+
+Çıkan kod, `SHA256SUMS.txt` içindeki ilgili satırla aynı olmalıdır.
 
 ---
 
-## 4. Ayarları Yedekleme, Geri Yükleme ve Fabrika Sıfırlama
+## İlk açılış: 3 adımlı karşılama sihirbazı
 
-**Ayarlar → Genel & Test → Yedekleme & Fabrika Ayarlarına Sıfırlama** bölümünden:
-- **Dışa Aktar (.json):** Seçili profil, özel profiller, Blacklist alan adları, dahili DNS, global kısayol ve tüm tercihlerinizi tek bir `.json` yedeğine kaydedebilirsiniz.
-- **Yedekten Geri Yükle:** Format veya bilgisayar değişikliği sonrasında `.json` yedeğinizi seçerek tüm yapılandırmanızı güvenlik doğrulamasıyla tek tıkla geri yükleyebilirsiniz.
-- **Fabrika Ayarlarına Sıfırla:** Onaylı tek tıkla tüm yerel ayarları, özel profilleri, Blacklist kurallarını ve pencere konumunu varsayılana döndürebilirsiniz.
+peepDPI'ı ilk kez açtığınızda kısa bir sihirbaz bağlanmanıza yardım eder:
+
+1. **İzinler ve tema:** peepDPI'ın yönetici iznine sahip olduğunu kontrol eder; açık, koyu veya sistem temasını seçmenizi sağlar.
+2. **Profil seçimi:** bir profili kendiniz seçin ya da **En İyi Profili Bul**'a basın, uygulama profilleri deneyip sizin için seçsin.
+3. **Son tercihler:** isterseniz peepDPI Windows ile başlasın, açılınca otomatik bağlansın ve şifreli DNS açılsın (Windows 11). Ardından **Tamamla ve Bağlan**'a basın.
+
+Sihirbazı istediğiniz zaman **Ayarlar → Genel & Yedek** bölümünden tekrar açabilirsiniz.
+
+Sonrasında Kontrol Panelindeki **Bağlan** düğmesiyle istediğiniz zaman bağlanabilirsiniz.
 
 ---
 
-## 5. Otomatik Güncelleme
+## peepDPI'ı çalıştırmanın iki yolu
 
-- Yeni bir sürüm yayımlandığında peepDPI uygulama içinde bildirim gösterir.
-- **Güncelle ve Yeniden Başlat** butonuna tıkladığınızda:
-  1. Yeni kurulum paketi resmi GitHub Releases adresinden indirilir.
-  2. `SHA256SUMS.txt` ile bütünlüğü doğrulanır.
-  3. Tüm ayarlarınız, özel profilleriniz ve Blacklist listeniz korunarak sessizce güncellenir.
-  4. Kurulum biter bitmez peepDPI otomatik olarak yeniden başlatılır (öncesinde Anlık Mod aktifse bağlantı otomatik olarak tekrar kurulur).
+| | Normal mod (önerilen) | Windows Servisi |
+| :--- | :--- | :--- |
+| **Nasıl çalışır?** | Sistem tepsisinde çalışır; ikon bağlı olup olmadığınızı gösterir | Uygulamayı kapatsanız bile arka planda çalışmaya devam eder |
+| **Kendi kendine toparlanır** | ✅ Durursa yeniden başlar, uykudan sonra veya ağ değişince yeniden bağlanır | Windows tarafından yönetilir |
+| **Profil değiştirme** | Anında, tek tık | Birkaç saniye sürer (servis yeniden başlar) |
+| **Klavye kısayolu (`Ctrl+Alt+P`)** | ✅ Her uygulamadan bağlan/kes | — |
+
+Emin değilseniz normal modu kullanın.
+
+---
+
+## Güncellemeler
+
+Yeni sürüm çıktığında peepDPI size haber verir. **Güncelle ve Yeniden Başlat**'a bastığınızda yeni sürüm indirilir, resmi doğrulama koduyla kontrol edilir, ayarlarınız korunarak kurulur ve peepDPI yeniden açılır. Kontrol başarısız olursa hiçbir şey kurulmaz.

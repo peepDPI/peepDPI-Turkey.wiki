@@ -1,38 +1,48 @@
-# Blacklist ve DNS Ayarları
+# Blacklist ve DNS
 
-## 1. Domain Listesi / Blacklist (`--blacklist`)
+## Blacklist: peepDPI'ı yalnızca bazı sitelerde kullanın
 
-Varsayılan durumda DPI atlatma tüm HTTP/HTTPS trafiğine uygulanır. Banka siteleri, e-Devlet veya yerel servislerin etkilenmesini istemiyorsanız **Profiller & DNS → Blacklist** sekmesini kullanabilirsiniz:
+Normalde peepDPI tüm bağlantılarınızda çalışır. Yalnızca belirli sitelerde çalışmasını, banka, e-Devlet ve yerel sitelere hiç dokunmamasını isterseniz **Blacklist**'i kullanın:
 
-- **Blacklist anahtarını** açtığınızda DPI atlatma yalnızca listedeki alan adları için çalışır.
-- **Hazır Paketler** ile tek tıkla **Discord**, **Roblox** ve **Pastebin & Medya** alan adlarını ekleyip çıkarabilirsiniz.
-- Alt kısımdaki alandan virgül veya boşlukla ayırarak kendi özel domainlerinizi ekleyebilirsiniz (ör. `example.com`).
+1. **Profiller & DNS → Blacklist** bölümüne gidin.
+2. Blacklist'i açın.
+3. Hazır paketleri ekleyin (Discord, Roblox, Pastebin, medya siteleri, Steam & Epic, YouTube & Twitch, Spotify, Telegram, Reddit) veya kendi sitelerinizi yazın.
+4. Bu kadar: peepDPI artık yalnızca listenizdeki sitelerde çalışır.
 
----
-
-## 2. Dahili DNS Yönlendirme (`--dns-addr`)
-
-**Profiller & DNS → Dahili DNS** sekmesinden GoodbyeDPI motorunun kendi içinden yönlendireceği DNS sunucusunu seçebilirsiniz:
-
-- **Yandex DNS (`77.88.8.8:1253` — Varsayılan):** Türkiye'de standart 53 portu engelli olan ISS'lerde 1253 portu üzerinden kararlı çalışır.
-- **Cloudflare, Google, AdGuard veya Özel IPv4/IPv6 + Port** seçenekleri desteklenir.
-- Üstteki seçici ile **Profil Varsayılanı**, **Tüm Profillerde Zorla Açık** veya **Dahili DNS Kapalı** modları arasında geçiş yapabilirsiniz.
+Listenizi `.txt` dosyası olarak kaydedebilir, bir dosyadan yükleyebilir veya internette yayımlanan bir listeyle güncel tutabilirsiniz.
 
 ---
 
-## 3. DNS Hız Testi (DNS Benchmark)
+## Dahili DNS
 
-Hangi DNS sunucusunun kendi İSS'nizde en düşük gecikmeyi verdiğini görmek için **Adaptör DNS → DNS Hız Testi** kartındaki **DNS Hız Testini Başlat** butonuna tıklayın:
-- Cloudflare (`1.1.1.1:53`), Yandex (`77.88.8.8:1253` ve `:53`), Google (`8.8.8.8:53`), AdGuard (`94.140.14.14:53`) ve Quad9 (`9.9.9.9:53`) sunucuları paralel ölçülür ve en hızlıdan yavaşa sıralanır.
-- Sonuç satırından tek tıkla **DoH Uygula**, **Adaptöre Uygula** veya **Dahili DNS Yap** aksiyonlarını kullanabilirsiniz.
+*DNS*, bilgisayarınızın bir sitenin adresini bulma yöntemidir. Türkiye'de bazı engeller DNS üzerinden yapılır. "+ DNS" yazan profiller DNS'i peepDPI'ın içinden yönlendirir, böylece Windows ayarlarına dokunmanız gerekmez.
+
+**Profiller & DNS → Dahili DNS** sekmesinden hangi DNS'in kullanılacağını seçebilirsiniz:
+- **Yandex DNS (port 1253)**: varsayılan; 53 portunun engellendiği hatlarda bile çalışır
+- **Cloudflare**, **Google**, **AdGuard** veya kendi DNS sunucunuz
 
 ---
 
-## 4. Windows Adaptör DNS & Şifreli DNS (DoH) Değiştirici
+## DNS hız testi
 
-**Alternatif 1, 2 ve 6** gibi dahili DNS içermeyen profilleri kullanırken veya DNS sorgularınızı şifrelemek için sol menüdeki **Adaptör DNS** sekmesini kullanın:
+1. **Adaptör DNS** ekranını açıp **DNS Hız Testini Başlat**'a basın.
+2. peepDPI Yandex, Cloudflare, Google, AdGuard ve Quad9'u ölçer ve en hızlıdan başlayarak listeler.
+3. Her birinin yanından nasıl kullanacağınızı seçin:
+   - **DoH Uygula**: Windows 11'de şifreli DNS olarak kullan (önerilen)
+   - **Adaptöre Uygula**: Wi-Fi veya Ethernet bağlantınızda normal DNS olarak kullan
+   - **Dahili DNS Yap**: yalnızca peepDPI içinde kullan
 
-1. Aktif Wi-Fi veya Ethernet adaptörünüzü seçin.
-2. **Windows 11 Şifreli DNS (DNS-over-HTTPS / DoH):** Windows 11 (Derleme 22000+) üzerinde tek tıkla **Cloudflare (`1.1.1.1`)**, **Google (`8.8.8.8`)**, **AdGuard (`94.140.14.14`)** veya **Quad9 (`9.9.9.9`)** için yerleşik DoH şifrelemesini etkinleştirebilir, aktif adaptör kartındaki **DoH** rozetinden durumu takip edebilir ve istediğinizde tek tıkla kapatabilirsiniz.
-3. **Standart Hızlı DNS:** Tek tıkla **Cloudflare (1.1.1.1)**, **Yandex (77.88.8.8)**, **Google (8.8.8.8)**, **AdGuard** veya özel IPv4 DNS uygulayın.
-4. İstediğiniz zaman **Otomatiğe Sıfırla (DHCP)** ve **DNS Önbelleği Temizle** butonlarıyla eski ayarlarınıza dönün.
+---
+
+## Windows 11'de şifreli DNS (DoH)
+
+Şifreli DNS ile sağlayıcınız hangi siteleri aradığınızı göremez. peepDPI, Windows 11'in kendi yerleşik şifreli DNS özelliğini açar; ek bir şey kurulmaz. Seçenekler:
+
+- **Cloudflare** (`1.1.1.1` / `1.0.0.1`)
+- **Google** (`8.8.8.8` / `8.8.4.4`)
+- **AdGuard** (`94.140.14.14` / `94.140.15.15`)
+- **Quad9** (`9.9.9.9` / `149.112.112.112`)
+
+Eski ayarlarınıza dönmek için aynı ekrandaki **Otomatiğe Sıfırla (DHCP)** ve **DNS Önbelleği Temizle** düğmelerini kullanın.
+
+> **İpucu:** Dahili DNS içermeyen profilleri (Alternatif 1, 2 ve 6) kullanıyorsanız burada bir DNS seçmeniz gerekir.

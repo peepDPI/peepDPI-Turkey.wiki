@@ -1,33 +1,62 @@
-# Sorun Giderme ve Sık Sorulan Sorular (SSS)
+# Sorun Giderme ve SSS
 
-## Antivirüs / Windows Defender Uyarısı Alıyorum
-`WinDivert.dll` ve `WinDivert64.sys` çekirdek seviyesinde ağ paketlerini işlediği için bazı antivirüsler bunu yanlış pozitif (false positive) olarak işaretleyebilir.
-- Dosyaların resmi olduğunu doğrulamak için [Releases](https://github.com/peepDPI/peepDPI-Turkey/releases/latest) sayfasındaki `SHA256SUMS.txt` ile hash karşılaştırması yapabilirsiniz.
-- **Windows Defender Dışlama Yardımcısı:** **Tanı & Loglar** sekmesindeki **Windows Defender Dışlama Yardımcısı** kartı, `peepDPI` çekirdek klasörünün dışlama durumunu gösterir ve açık onayınızla tek tıkla dışlama ekleyip kaldırmanızı sağlar.
-- Üçüncü parti antivirüs kullanıyorsanız `C:\Program Files\peepDPI` ve servis kullanıyorsanız `C:\ProgramData\peepDPI` klasörünü istisnalara ekleyebilirsiniz.
+### peepDPI bir VPN mi? İnternetimi yavaşlatır veya ping'imi artırır mı?
+**Hayır.** peepDPI trafiğinizi başka bir sunucuya göndermez. Her şey kendi bilgisayarınızda olur; hızınız ve ping'iniz değişmez.
 
-## İnternet Bağlantısı Bozuldu / Her Şeyi Sıfırlamak İstiyorum
-**Tanı & Loglar** sekmesindeki **Tek Tıkla Acil Ağ Kurtarma** aracı onayınız sonrası şu 5 adımı sırayla çalıştırır:
-1. Çalışan Anlık Mod (`goodbyedpi.exe`) sürecini durdurur.
-2. `GoodbyeDPI`, `WinDivert` ve `WinDivert14` servislerini durdurup kaldırır.
-3. Windows 11 Şifreli DNS (DoH) otomatik yükseltme kayıtlarını kapatır.
-4. Tüm aktif ağ adaptörlerinin DNS ayarlarını Otomatik (DHCP) durumuna döndürür.
-5. Windows DNS önbelleğini (`ipconfig /flushdns`) temizler.
+### Antivirüsüm veya Windows Defender peepDPI için uyarı veriyor.
+peepDPI, dijital olarak imzalı, açık kaynaklı ve yaygın kullanılan **WinDivert** ağ sürücüsünü kullanır. Ağ trafiğiyle çalıştığı için bazı antivirüsler onu yanlışlıkla işaretleyebilir.
+- peepDPI'ın tüm dosyaları ve kaynak kodu GitHub'da incelenebilir.
+- **Tanı & Loglar** ekranındaki **Windows Defender Dışlama Yardımcısı**, peepDPI'ın klasörünü Defender dışlamalarına ekleyebilir (ve geri kaldırabilir). Her zaman önce sorar.
+- Başka bir antivirüs kullanıyorsanız `C:\Program Files\peepDPI` klasörünü, servis modunu kullanıyorsanız `C:\ProgramData\peepDPI` klasörünü istisnalara ekleyebilirsiniz.
 
-## Kaspersky Kurulu ve Bağlantı Çalışmıyor
-Kaspersky antivirüs yazılımı (devre dışı bırakılsa bile) WinDivert çekirdek sürücüsünü engelleyebilir. peepDPI içindeki **Tanı & Loglar** sekmesi bu çakışmayı otomatik algılar. Çözüm için Kaspersky ağ koruması dışlamalarını kontrol etmeniz veya alternatif güvenlik çözümleri değerlendirmeniz gerekebilir.
+### Kaspersky yüklü ve bağlansam da hiçbir şey değişmiyor.
+Kaspersky, kapalı olsa bile peepDPI'ın kullandığı ağ sürücüsünü engelleyebilir. **Tanı & Loglar** Kaspersky'yi fark edip sizi uyarır.
 
-## Bazı Siteler Yavaş Açılıyor veya Açılmıyor
-- `--set-ttl` kullanan profiller bazı ISS'lerde veya oyun/banka sitelerinde gecikmeye yol açabilir.
-- **Çözüm 1:** TTL içermeyen **Alternatif 2** veya **Alternatif 4** profilini deneyin.
-- **Çözüm 2:** **Profiller & DNS → Blacklist** sekmesinden yalnızca engelli alan adlarını (ör. Discord, Roblox) seçerek diğer tüm siteleri DPI atlatma dışında bırakın.
+### Bilgisayar uykudan uyanınca veya ağ değişince çalışmayı bırakıyor.
+**Ayarlar → Otomasyon & Kısayol** bölümünde **Uyku Modu & Ağ Değişikliğinde Otomatik Yenileme**'nin açık olduğundan emin olun. peepDPI kendiliğinden yeniden bağlanır.
 
-## Eski GoodbyeDPI / WinDivert Servisleri Çakışıyor
-Daha önce farklı bir GoodbyeDPI kurulumu veya `.bat` servisi kullandıysanız **Tanı & Loglar** sekmesindeki **WinDivert / Servis Temizle** butonuna tıklayarak `GoodbyeDPI`, `WinDivert` ve `WinDivert14` servislerini tek tıkla temizleyebilirsiniz.
+### Bazı siteler yavaş açılıyor veya hiç açılmıyor.
+- TTL içermeyen **Alternatif 2** veya **Alternatif 4** profilini deneyin ya da **Otomatik Test**'i çalıştırın. Bkz. [Profil Seçimi](Profiller-ve-ISS-Rehberi).
+- Ya da **Blacklist**'i açıp peepDPI'ı yalnızca engelli sitelerde kullanın. Bkz. [Blacklist ve DNS](Blacklist-ve-DNS).
 
-## Hata Nasıl Bildirilir?
-Bu depoda hata bildirimleri **yalnızca peepDPI uygulaması içindeki "Hata Bildir" menüsünden** kabul edilir:
-1. Sol menüden **Hata Bildir** sekmesini açın.
-2. Uygulama mevcut sistem durumunu ve varsa son hata kayıtlarını analiz ederek başlık ve açıklamayı otomatik hazırlar.
-3. İsterseniz **Sistem Tanı Özeti** ve **Hata Logları** eklerini açabilirsiniz (varsayılan kapalıdır, telemetri yoktur).
-4. **GitHub'da Hata Raporunu Aç** butonuna tıkladığınızda rapor ön izlemeli olarak tarayıcınızda açılır; kontrol edip gönderebilirsiniz.
+### Discord "Update failed" diyor veya ses "RTC Bağlanıyor"da takılıyor.
+**Tanı & Loglar** ekranını açın. Tek tıkla Discord onarımı ve Discord ses testi orada.
+
+### Daha önce başka bir GoodbyeDPI kullandım, çakışıyor.
+**Tanı & Loglar** ekranındaki **Servisleri & WinDivert'i Temizle** düğmesi eski GoodbyeDPI ve WinDivert servislerini tek tıkla kaldırır.
+
+### Güncelleme "doğrulanamadı" diyor.
+Güvenliğiniz için güncelleme iptal edildi ve hiçbir şey kurulmadı. Son sürümü [Releases sayfasından](https://github.com/peepDPI/peepDPI-Turkey/releases/latest) elle indirin.
+
+---
+
+## İnternetim çalışmıyor: Acil Ağ Kurtarma
+
+Farklı ayarları denedikten sonra internetiniz takıldıysa:
+
+1. **Tanı & Loglar** ekranını açın.
+2. **Acil Ağ Kurtarmayı Başlat**'a basıp onaylayın.
+3. peepDPI yaptığı her değişikliği 5 adımda geri alır:
+   - peepDPI'ı durdurur
+   - kuruluysa peepDPI Windows Servisini kaldırır
+   - ağ sürücüsünü kaldırır
+   - şifreli DNS'i kapatır ve bağlantınızı otomatik DNS'e döndürür
+   - Windows DNS önbelleğini temizler
+
+---
+
+## Dil, kısayol ve yedekler
+
+- **Dil (Türkçe / İngilizce):** sağ üstteki dünya simgesine tıklayın veya **Ayarlar → Görünüm & Dil** bölümüne gidin.
+- **Klavye kısayolu:** bağlan/kes kısayolunu (varsayılan `Ctrl+Alt+P`) **Ayarlar → Otomasyon & Kısayol** bölümünden değiştirin.
+- **Yedekle, geri yükle veya sıfırla:** tüm ayarlarınızı, özel profillerinizi ve listelerinizi tek bir dosyaya kaydedin, geri yükleyin ya da varsayılana dönün: **Ayarlar → Genel & Yedek**.
+
+---
+
+## Hâlâ çözülmedi mi?
+
+Uygulama içindeki **Hata Bildir** menüsünü kullanın:
+1. Sol menüden **Hata Bildir**'i açın.
+2. Uygulama başlığı ve açıklamayı sizin yerinize hazırlar.
+3. İsterseniz sistem bilgilerini ve logları ekleyin (varsayılan olarak kapalıdır).
+4. **GitHub'da Hata Raporunu Aç**'a basın; rapor tarayıcınızda açılır, kontrol edip gönderirsiniz.

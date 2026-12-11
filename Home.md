@@ -1,26 +1,25 @@
-# peepDPI Wiki'ye Hoş Geldiniz
+# peepDPI Yardım
 
-**peepDPI**, Türkiye'deki internet servis sağlayıcılarının (ISS) uyguladığı **DPI (Derin Paket İnceleme)** ve **DNS yönlendirme** engellerini atlatan GoodbyeDPI Türkiye motorunu siyah CMD pencereleri olmadan, minimalist siyah-beyaz bir Rust + Tauri v2 masaüstü arayüzüyle yönetmenizi sağlar.
+**peepDPI**, Türkiye'de erişim engeli olan siteleri ve uygulamaları Windows'ta tek tıkla açar. Her şey kendi bilgisayarınızda olur: VPN değildir, internet hızınız ve oyunlardaki ping'iniz değişmez.
 
-> **Önemli:** peepDPI bir **VPN değildir**. Trafiğinizi uzak bir sunucudan geçirmez; hızınızı düşürmez ve oyunlarda gecikme (ping) artışı oluşturmaz.
-
----
-
-## Rehber İçeriği
-
-| Sayfa | İçerik |
-| --- | --- |
-| [[Kurulum ve İlk Kullanım\|Kurulum-ve-Ilk-Kullanim]] | Kurulum paketi / taşınabilir sürüm, İlk Kurulum Sihirbazı, TR/EN Dil Seçici, Uyku/Ağ Yenileme, Global Kısayol, JSON Yedekleme ve otomatik güncelleme |
-| [[Profiller ve ISS Rehberi\|Profiller-ve-ISS-Rehberi]] | İSS Algılama & Akıllı Profil Önerisi, 7 hazır Türkiye & Superonline profili, Çoklu Hedef Testi ve Özel Profil Oluşturucu |
-| [[Blacklist ve DNS Ayarları\|Blacklist-ve-DNS]] | Yalnızca seçili sitelerde DPI atlatma (`--blacklist`), DNS Hız Testi (Benchmark), dahili DNS, Adaptör DNS ve Windows 11 Şifreli DNS (DoH) |
-| [[Sorun Giderme ve SSS\|Sorun-Giderme-ve-SSS]] | Windows Defender Dışlama Yardımcısı, Tek Tıkla Acil Ağ Kurtarma, Kaspersky çakışması, WinDivert temizliği ve Hata Bildir menüsü |
-| [[Güvenlik ve Gizlilik\|Guvenlik-ve-Gizlilik]] | Sıfır telemetri garantisi, SHA-256 doğrulama, onaylı sistem değişiklikleri ve özel güvenlik bildirimi |
+> **Türkiye dışında mısınız?** [peepDPI Global](https://github.com/peepDPI/peepDPI-Global) sürümünü kullanın. Dünya genelindeki sağlayıcılar için hazırlanmış profiller ve kendi [İngilizce yardım sayfaları](https://github.com/peepDPI/peepDPI-Global/wiki) vardır.
 
 ---
 
-## Hızlı Bağlantılar
+## Nereden başlamalıyım?
 
-- **Resmi İndirmeler:** [GitHub Releases (En Son Sürüm)](https://github.com/peepDPI/peepDPI-Turkey/releases/latest)
-- **Güvenlik Politikası:** [SECURITY.md](https://github.com/peepDPI/peepDPI-Turkey/blob/main/SECURITY.md)
-- **Hata Bildirimi:** Hata bildirimleri yalnızca **peepDPI uygulaması içindeki "Hata Bildir"** menüsünden kabul edilir.
-- **Lisans:** [LICENSE](https://github.com/peepDPI/peepDPI-Turkey/blob/main/LICENSE) · [THIRD_PARTY_LICENSES.md](https://github.com/peepDPI/peepDPI-Turkey/blob/main/THIRD_PARTY_LICENSES.md)
+| Şunu yapmak istiyorum… | Okuyun |
+| :--- | :--- |
+| peepDPI'ı kurup ilk kez bağlanmak | **[Kurulum ve İlk Kullanım](Kurulum-ve-Ilk-Kullanim)** |
+| Hattımda çalışan profili bulmak | **[Profil Seçimi](Profiller-ve-ISS-Rehberi)** |
+| peepDPI'ı yalnızca bazı sitelerde kullanmak, daha hızlı veya şifreli DNS | **[Blacklist ve DNS](Blacklist-ve-DNS)** |
+| Bir sorunu çözmek (antivirüs uyarısı, internet yok, Discord…) | **[Sorun Giderme ve SSS](Sorun-Giderme-ve-SSS)** |
+| Verilerimle ne yapıldığını ve güncellemelerin nasıl kontrol edildiğini öğrenmek | **[Güvenlik ve Gizlilik](Guvenlik-ve-Gizlilik)** |
+
+---
+
+## Hızlı bağlantılar
+
+- **İndir:** [son sürüm](https://github.com/peepDPI/peepDPI-Turkey/releases/latest)
+- **Sorun bildir:** uygulama içinde **Hata Bildir** menüsünü açın
+- **Web sitesi:** [peepdpi.com](https://peepdpi.com)
