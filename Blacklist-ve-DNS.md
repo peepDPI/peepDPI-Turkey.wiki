@@ -25,7 +25,7 @@ Listenizi `.txt` dosyası olarak kaydedebilir, bir dosyadan yükleyebilir veya i
 
 ## DNS hız testi
 
-1. **Adaptör DNS** ekranını açıp **DNS Hız Testini Başlat**'a basın.
+1. **Adaptör DNS** ekranında **DNS Hız Testi** sekmesini açıp **DNS Hız Testini Başlat**'a basın.
 2. peepDPI Yandex, Cloudflare, Google, AdGuard ve Quad9'u ölçer ve en hızlıdan başlayarak listeler.
 3. Her birinin yanından nasıl kullanacağınızı seçin:
    - **DoH Uygula**: Windows 11'de şifreli DNS olarak kullan (önerilen)

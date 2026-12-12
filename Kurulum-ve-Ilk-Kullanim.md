@@ -27,7 +27,7 @@ Her iki durumda da ayarlarınız `%APPDATA%\peepDPI` klasöründe saklanır.
 Her sürümle birlikte bir `SHA256SUMS.txt` dosyası yayımlanır. İndirilenler klasöründe PowerShell açıp şunu çalıştırın:
 
 ```powershell
-Get-FileHash .\peepDPI_1.1.0_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\peepDPI_1.1.1_x64-setup.exe -Algorithm SHA256
 ```
 
 Çıkan kod, `SHA256SUMS.txt` içindeki ilgili satırla aynı olmalıdır.
