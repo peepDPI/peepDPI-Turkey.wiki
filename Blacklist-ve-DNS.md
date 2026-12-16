@@ -1,11 +1,11 @@
 # Blacklist ve DNS
 
-## Blacklist: peepDPI'ı yalnızca bazı sitelerde kullanın
+## Site Listesi (Blacklist): peepDPI'ı yalnızca bazı sitelerde kullanın
 
-Normalde peepDPI tüm bağlantılarınızda çalışır. Yalnızca belirli sitelerde çalışmasını, banka, e-Devlet ve yerel sitelere hiç dokunmamasını isterseniz **Blacklist**'i kullanın:
+Normalde peepDPI tüm bağlantılarınızda çalışır. Yalnızca belirli sitelerde çalışmasını, banka, e-Devlet ve yerel sitelere hiç dokunmamasını isterseniz **Site Listesi**'ni kullanın:
 
-1. **Profiller & DNS → Blacklist** bölümüne gidin.
-2. Blacklist'i açın.
+1. **Profiller & DNS → Site Listesi** bölümüne gidin.
+2. Site Listesi'ni açın.
 3. Hazır paketleri ekleyin (Discord, Roblox, Pastebin, medya siteleri, Steam & Epic, YouTube & Twitch, Spotify, Telegram, Reddit) veya kendi sitelerinizi yazın.
 4. Bu kadar: peepDPI artık yalnızca listenizdeki sitelerde çalışır.
 

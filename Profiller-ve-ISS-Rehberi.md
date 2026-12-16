@@ -55,4 +55,4 @@ Bu yalnızca siz tıkladığınızda olur. IP adresiniz kaydedilmez.
 
 ## Özel profiller
 
-İleri düzey kullanıcılar **Profiller & DNS → Özel Parametreler** sekmesinden kendi GoodbyeDPI ayarlarıyla profil oluşturabilir ve dahili DNS'in kullanılıp kullanılmayacağını seçebilir. peepDPI özel ayarları kullanmadan önce güvenlik açısından kontrol eder. Oluşturduğunuz profiller sistem tepsisindeki menüde de görünür.
+İleri düzey kullanıcılar **Profiller & DNS → Özel Profiller** sekmesinden kendi GoodbyeDPI ayarlarıyla profil oluşturabilir ve dahili DNS'in kullanılıp kullanılmayacağını seçebilir. peepDPI özel ayarları kullanmadan önce güvenlik açısından kontrol eder. Oluşturduğunuz profiller sistem tepsisindeki menüde de görünür.

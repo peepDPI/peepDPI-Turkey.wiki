@@ -17,7 +17,7 @@ Kaspersky, kapalı olsa bile peepDPI'ın kullandığı ağ sürücüsünü engel
 
 ### Bazı siteler yavaş açılıyor veya hiç açılmıyor.
 - TTL içermeyen **Alternatif 2** veya **Alternatif 4** profilini deneyin ya da **Otomatik Test**'i çalıştırın. Bkz. [Profil Seçimi](Profiller-ve-ISS-Rehberi).
-- Ya da **Blacklist**'i açıp peepDPI'ı yalnızca engelli sitelerde kullanın. Bkz. [Blacklist ve DNS](Blacklist-ve-DNS).
+- Ya da **Site Listesi**'ni açıp peepDPI'ı yalnızca engelli sitelerde kullanın. Bkz. [Blacklist ve DNS](Blacklist-ve-DNS).
 
 ### Discord "Update failed" diyor veya ses "RTC Bağlanıyor"da takılıyor.
 **Tanı & Loglar → Discord & Tarayıcı** sekmesini açın. Tek tıkla Discord onarımı ve Discord ses testi orada.
